@@ -173,19 +173,49 @@ controlsList="nodownload noplaybackrate"></video>
 © 2026 baddieaesthetic
 </footer>
 
-    <!-- MAIN PLAYER -->
-    <div class="super-wrapper">
+<!-- VIDEO LOADER -->
 
-        <div class="video-container" id="video-container">
-            <video id="player" playsinline webkit-playsinline preload="metadata" controls>
-                <source src="" type="video/mp4" id="video-source">
-            </video>
-        </div>
+<script>
 
-        <div class="video-error" id="video-error">
-            <h3>Video Not Found</h3>
-            <p>Please check the video link and try again.</p>
-        </div>
+const video = document.getElementById("video");
+
+const params = new URLSearchParams(window.location.search);
+const VIDEO_ID = params.get("id");
+
+if(VIDEO_ID){
+
+document.title = VIDEO_ID;
+
+let base = "https://cdn.xfree.com/" + VIDEO_ID;
+
+function loadVideo(src){
+video.src = src;
+video.load();
+}
+
+loadVideo(base + ".mp4");
+
+video.onerror = () => {
+
+if(!video.dataset.mov){
+
+video.dataset.mov = 1;
+loadVideo(base + ".mov");
+
+}
+
+};
+
+video.play().catch(()=>{});
+
+}else{
+
+document.querySelector(".main").innerHTML =
+"<h2>Video not found</h2>";
+
+}
+
+</script>
 
 <!-- POPUP SCRIPT -->
 
